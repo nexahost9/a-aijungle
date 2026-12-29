@@ -1,0 +1,6 @@
+{
+  "name": "Jungle Açaí Delivery",
+  "description": "Plataforma digital e delivery da Jungle Açaí em Bom Jardim, Ipatinga - MG. Monte seu pedido com rapidez e envie direto pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

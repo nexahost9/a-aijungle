@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-obsidian: #07050C;
+  --color-surface: #0F0A1A;
+  --color-surface-elevated: #161025;
+  --color-acai-glow: #9333EA;
+  --color-acai-electric: #A855F7;
+  --color-acai-soft: #C084FC;
+  --color-jungle-gold: #F5B942;
+}
+
+@layer base {
+  html {
+    background-color: #07050C;
+    color: #F6F4FA;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #07050C;
+    background-image:
+      radial-gradient(60rem 40rem at 78% 12%, rgba(147, 51, 234, 0.16), transparent 62%),
+      radial-gradient(45rem 35rem at 12% 38%, rgba(88, 28, 135, 0.12), transparent 65%),
+      radial-gradient(50rem 30rem at 55% 88%, rgba(126, 34, 206, 0.08), transparent 70%);
+    background-attachment: scroll;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.glass-panel {
+  background: rgba(18, 13, 30, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(192, 132, 252, 0.14);
+}
+
+.glass-panel-strong {
+  background: rgba(15, 10, 26, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(192, 132, 252, 0.18);
+}
+
+.electric-cta {
+  background: linear-gradient(135deg, #9333EA 0%, #7E22CE 52%, #A855F7 100%);
+  box-shadow: 0 10px 30px -10px rgba(147, 51, 234, 0.55);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.electric-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px -10px rgba(168, 85, 247, 0.72);
+  filter: brightness(1.06);
+}
+
+.electric-cta:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .electric-cta,
+  .electric-cta:hover {
+    transition: none;
+    transform: none;
+  }
+  .tilt-card {
+    transform: none !important;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07050C;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.45);
+}
